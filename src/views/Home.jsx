@@ -1,3 +1,4 @@
+import HomeExternalGames from './HomeExternalGames';
 import React, { useEffect, useState, Suspense, startTransition } from "react";
 import Logo from "../assets/imgs/Logo.png";
 import { useSelector } from "react-redux";
@@ -119,6 +120,11 @@ const Home = () => {
         }
     };
 
+    const gamesStrip = <HomeExternalGames settings={appData || {}} onPlay={key => {
+        if (token) navigate('/external-games/' + key);
+        else setOpenLoginModal(true);
+    }} />;
+
     const openHomepageButton = () => {
         if (!token) {
             setOpenLoginModal(true);
@@ -170,16 +176,7 @@ const Home = () => {
                         </button>
                     </div>
                 </div>
-                {appData?.home_second_message_type === 'image' ? (
-                    appData?.home_second_message_image_url && (
-                        <img
-                            src={appData.home_second_message_image_url}
-                            alt="Home page message"
-                            className="w-full mt-1 rounded-md cursor-pointer"
-                            onClick={openHomepageButton}
-                        />
-                    )
-                ) : (
+                {appData?.home_second_message_type === 'external_games' ? (gamesStrip) : (
                     <marquee className="mt-1 text-white rounded-md bg-orange" scrollamount="6">
                         {appData?.homepage_message}
                     </marquee>
@@ -340,15 +337,8 @@ const Home = () => {
                     </div>
                 )}
                 {
-                    !showResultsOnly && (appData?.home_second_message_type === 'image'
-                        ? appData?.home_second_message_image_url && (
-                            <img
-                                src={appData.home_second_message_image_url}
-                                alt="Home page message"
-                                className="w-full mb-2 rounded-md cursor-pointer"
-                                onClick={openHomepageButton}
-                            />
-                        )
+                    !showResultsOnly && (appData?.home_second_message_type === 'external_games'
+                        ? gamesStrip
                         : appData?.homepage_message?.length > 0 && (
                             <div className="flex flex-col items-center justify-center p-2 mb-2 font-semibold text-center text-white bg-yellow-600 rounded-md">
                                 <span>{appData.homepage_message}</span>

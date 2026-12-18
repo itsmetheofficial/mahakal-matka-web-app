@@ -12,9 +12,9 @@ const History = () => {
     const tabs = [
         ...(!desawarOnly ? [{ id: 'kalyan', label: 'Kalyan', component: GeneralHistory }] : []),
         ...(desawarOnly || Number(appData?.enable_desawar) === 1 ? [{ id: 'desawar', label: 'Desawar', component: DesawarHistory }] : []),
-        { id: 'aviator', label: 'Aviator', component: AviatorHistory },
+        { id: 'external', label: 'External Games', component: AviatorHistory },
     ];
-    const selected = tabs.find(tab => tab.id === params.get('tab')) || tabs[0];
+    const selected = tabs.find(tab => tab.id === (params.get('tab') === 'aviator' ? 'external' : params.get('tab'))) || tabs[0];
     const Panel = selected.component;
 
     return (

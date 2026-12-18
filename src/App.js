@@ -60,7 +60,7 @@ import ExternalGame, { ExternalGameReturn } from './views/ExternalGame';
 
 export const routes = [
     {
-        path: '/external-games/aviator',
+        path: '/external-games/:game',
         element: <ProtectedRoute><ExternalGame /></ProtectedRoute>,
     },
     {
